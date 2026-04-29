@@ -98,9 +98,9 @@ func main() {
 		case 1:
 			fmt.Println("Temperature in fahrenheit", convertToFahrenheit(temperatureInCelcius))
 		case 2:
-			fmt.Println("Reamur", convertToReamur(temperatureInCelcius))
+			fmt.Println("Temperatue in Reamur", convertToReamur(temperatureInCelcius))
 		case 3:
-			fmt.Println("Kelvin", convertToKelvin(temperatureInCelcius))
+			fmt.Println("Temperature in Kelvin", convertToKelvin(temperatureInCelcius))
 		default:
 			fmt.Println("Invalid input")
 		}
