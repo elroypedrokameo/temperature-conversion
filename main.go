@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"temperature-conversion/temperature"
 )
 
 func askToContinue() bool {
@@ -45,18 +46,6 @@ func validateInputInCelcius(input float64) float64 {
 	}
 }
 
-func convertToFahrenheit(n float64) float64 {
-	return (n * 9 / 5) + 32
-}
-
-func convertToReamur(n float64) float64 {
-	return n * 4 / 5
-}
-
-func convertToKelvin(n float64) float64 {
-	return n + 273.15
-}
-
 func menuOption() int {
 	var option int
 
@@ -80,13 +69,17 @@ func menuOption() int {
 	}
 }
 
+func PrintHeader() {
+	fmt.Println("================")
+	fmt.Println("TEMPERATURE CONVERSION")
+	fmt.Println("================")
+}
+
 func main() {
 	for {
 		var temperatureInCelcius float64
 
-		fmt.Println("================")
-		fmt.Println("TEMPERATURE CONVERSION")
-		fmt.Println("================")
+		PrintHeader()
 
 		validateInputInCelcius(temperatureInCelcius)
 
@@ -96,11 +89,11 @@ func main() {
 
 		switch menuOption() {
 		case 1:
-			fmt.Println("Temperature in fahrenheit", convertToFahrenheit(temperatureInCelcius))
+			fmt.Println("Temperature in fahrenheit", temperature.CelciusToFahrenheit(temperatureInCelcius))
 		case 2:
-			fmt.Println("Temperatue in Reamur", convertToReamur(temperatureInCelcius))
+			fmt.Println("Temperatue in Reamur", temperature.CelciusToReamur(temperatureInCelcius))
 		case 3:
-			fmt.Println("Temperature in Kelvin", convertToKelvin(temperatureInCelcius))
+			fmt.Println("Temperature in Kelvin", temperature.CelciusToKelvin(temperatureInCelcius))
 		default:
 			fmt.Println("Invalid input")
 		}
