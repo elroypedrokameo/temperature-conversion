@@ -75,6 +75,25 @@ func PrintHeader() {
 	fmt.Println("================")
 }
 
+func PrintMenuOption() {
+	fmt.Println("1. Fahrenheit")
+	fmt.Println("2. Reamur")
+	fmt.Println("3. Kelvin")
+}
+
+func PrintResult(temperatureInCelcius float64) {
+	switch menuOption() {
+	case 1:
+		fmt.Println("Temperature in fahrenheit", temperature.CelciusToFahrenheit(temperatureInCelcius))
+	case 2:
+		fmt.Println("Temperatue in Reamur", temperature.CelciusToReamur(temperatureInCelcius))
+	case 3:
+		fmt.Println("Temperature in Kelvin", temperature.CelciusToKelvin(temperatureInCelcius))
+	default:
+		fmt.Println("Invalid input")
+	}
+}
+
 func main() {
 	for {
 		var temperatureInCelcius float64
@@ -83,20 +102,9 @@ func main() {
 
 		validateInputInCelcius(temperatureInCelcius)
 
-		fmt.Println("1. Fahrenheit")
-		fmt.Println("2. Reamur")
-		fmt.Println("3. Kelvin")
+		PrintMenuOption()
 
-		switch menuOption() {
-		case 1:
-			fmt.Println("Temperature in fahrenheit", temperature.CelciusToFahrenheit(temperatureInCelcius))
-		case 2:
-			fmt.Println("Temperatue in Reamur", temperature.CelciusToReamur(temperatureInCelcius))
-		case 3:
-			fmt.Println("Temperature in Kelvin", temperature.CelciusToKelvin(temperatureInCelcius))
-		default:
-			fmt.Println("Invalid input")
-		}
+		PrintResult(temperatureInCelcius)
 
 		if !askToContinue() {
 			fmt.Println("Thank you for using this program")
